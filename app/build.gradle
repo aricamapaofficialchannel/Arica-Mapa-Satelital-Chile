@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application' version '8.5.2'
 }
 
+// GitHub pone el número de compilación: así cada versión sube sola (1, 2, 3...).
+def runNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
 android {
     namespace 'cl.aricamapa.app'
     compileSdk 34
@@ -10,8 +13,24 @@ android {
         applicationId 'cl.aricamapa.app'
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file("${rootDir}/arica.jks")
+            storePassword System.getenv("KEYSTORE_PASSWORD")
+            keyAlias 'arica'
+            keyPassword System.getenv("KEYSTORE_PASSWORD")
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
     }
 
     compileOptions {
