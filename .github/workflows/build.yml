@@ -33,17 +33,21 @@ jobs:
               cp "$f" app/src/main/res/drawable-nodpi/banner.png
             fi
           done
-          ls -la app/src/main/res/drawable-nodpi
 
-      - name: Compilar
-        run: gradle assembleDebug
+      - name: Preparar firma
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > arica.jks
+
+      - name: Compilar (firmada)
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: gradle assembleRelease
 
       - name: Renombrar APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk arica-mapa.apk
+        run: cp app/build/outputs/apk/release/app-release.apk arica-mapa.apk
 
       - name: Publicar descarga
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: Arica Mapa v${{ github.run_number }}
+          name: Arica Mapa 1.0.${{ github.run_number }}
           files: arica-mapa.apk
