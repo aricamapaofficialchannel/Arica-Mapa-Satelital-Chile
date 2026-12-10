@@ -1,49 +1,21 @@
-name: Compilar APK
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
 
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
+android {
+    namespace 'cl.aricamapa.app'
+    compileSdk 34
 
-permissions:
-  contents: write
+    defaultConfig {
+        applicationId 'cl.aricamapa.app'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 17
-
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.7"
-
-      - name: Poner icono y banner
-        run: |
-          mkdir -p app/src/main/res/drawable-nodpi
-          for f in *.png; do
-            if file "$f" | grep -q "512 x 512"; then
-              cp "$f" app/src/main/res/drawable-nodpi/ic_launcher.png
-            else
-              cp "$f" app/src/main/res/drawable-nodpi/banner.png
-            fi
-          done
-          ls -la app/src/main/res/drawable-nodpi
-
-      - name: Compilar
-        run: gradle assembleDebug
-
-      - name: Renombrar APK
-        run: cp app/build/outputs/apk/debug/app-debug.apk arica-mapa.apk
-
-      - name: Publicar descarga
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v${{ github.run_number }}
-          name: Arica Mapa v${{ github.run_number }}
-          files: arica-mapa.apk
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
