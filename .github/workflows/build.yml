@@ -26,8 +26,14 @@ jobs:
       - name: Poner icono y banner
         run: |
           mkdir -p app/src/main/res/drawable-nodpi
-          cp icon.png app/src/main/res/drawable-nodpi/ic_launcher.png
-          cp banner.png app/src/main/res/drawable-nodpi/banner.png
+          for f in *.png; do
+            if file "$f" | grep -q "512 x 512"; then
+              cp "$f" app/src/main/res/drawable-nodpi/ic_launcher.png
+            else
+              cp "$f" app/src/main/res/drawable-nodpi/banner.png
+            fi
+          done
+          ls -la app/src/main/res/drawable-nodpi
 
       - name: Compilar
         run: gradle assembleDebug
