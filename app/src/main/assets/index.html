@@ -52,12 +52,26 @@ button.sel,button:focus{outline:none;border-color:var(--gold);background:rgba(21
 .leaflet-control-attribution{font-size:10px!important;background:rgba(11,34,56,.75)!important;color:var(--mute)!important}
 .leaflet-control-attribution a{color:var(--sand)!important}
 .leaflet-control-zoom{display:none}
+
+/* ---------- Solo celulares (pantallas chicas). En la tele no aplica nada de esto. ---------- */
+#menuBtn{display:none}
+@media (max-width:700px){
+  #help{display:none}
+  #menuBtn{display:flex;position:absolute;top:12px;left:12px;z-index:1100;width:48px;height:48px;border-radius:14px;
+    background:rgba(11,34,56,.92);border:1px solid rgba(217,178,111,.5);color:var(--sand);font-size:22px;align-items:center;justify-content:center}
+  #panel{top:0;left:0;bottom:0;width:min(300px,86vw);border-radius:0 18px 18px 0;transform:translateX(-105%);opacity:1}
+  body.menuopen #panel{transform:none}
+  .head{padding-left:72px}
+  .head h1{font-size:24px}
+  #card{left:12px;right:12px;bottom:28px;width:auto}
+}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <div id="loading">CARGANDO MAPA…</div>
 
+<button id="menuBtn" type="button" aria-label="Abrir menú">☰</button>
 <aside id="panel">
   <div class="head"><h1>ARICA</h1><p>MAPA SATELITAL · CHILE</p></div>
   <div class="tools" id="tools"></div>
@@ -127,10 +141,20 @@ function toggleLabels(){
   document.querySelector('[data-tool="lab"]').textContent = showLabels ? "Sin nombres" : "Nombres";
 }
 
+const isPhone = () => window.matchMedia("(max-width:700px)").matches;
+function setMenu(open){
+  document.body.classList.toggle("menuopen", open);
+  $("menuBtn").textContent = open ? "✕" : "☰";
+  $("menuBtn").setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+}
+$("menuBtn").addEventListener("click", e => { e.stopPropagation(); setMenu(!document.body.classList.contains("menuopen")); });
+map.on("click", () => { if (isPhone()) setMenu(false); });
+
 let current = -1;
 function choose(i){
   const p = PLACES[i];
   current = i;
+  if (isPhone()) setMenu(false);
   map.flyTo([p.lat, p.lng], p.z, {duration:1.6});
   $("cTag").textContent = p.c.toUpperCase();
   $("cName").textContent = p.n;
@@ -161,7 +185,7 @@ function setMode(m){
   $("help").innerHTML = m === "menu"
     ? "<kbd>▲▼</kbd> elegir · <kbd>OK</kbd> ir · <kbd>▶</kbd> mover el mapa"
     : "<kbd>▲▼◀▶</kbd> mover · <kbd>OK</kbd> acercar · <kbd>Atrás</kbd> menú";
-  if (m === "menu") focusAt(fi); else document.activeElement && document.activeElement.blur();
+  if (m === "menu") { if (!isPhone()) focusAt(fi); } else document.activeElement && document.activeElement.blur();
 }
 
 document.addEventListener("keydown", e => {
@@ -199,4 +223,3 @@ setMode("menu");
 }
 </script>
 </body>
-</html>
