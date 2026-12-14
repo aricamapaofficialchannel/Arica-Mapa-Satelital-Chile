@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arica Mapa Satelital</title>
+<meta name="description" content="Free app for Android TV and phones that shows Arica, Chile, on a satellite map with a menu of featured places.">
+<link rel="icon" href="data:image/jpeg;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap">
+<style>
+/* VOICE (EN version): orgullo local, claro y directo. IDEA: la carátula de una guía turística de Arica.
+   PICTURE: una tele mostrando la app sobre el mar y el desierto. COLOUR: azul océano, arena, dorado del ícono.
+   TYPE: Montserrat, como la app. LAYOUT: portada a todo ancho, luego bandas alternas. */
+:root{--navy:#0B2238;--sea:#123552;--gold:#D9B26F;--sand:#F3E7CF;--paper:#FBF7EF;--ink:#14263A;--mute:#5A6B7C}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(5vw,18px)}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px;font-weight:800;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--sea) 60%,#1d4b6b 100%);color:var(--sand);padding:clamp(36px,6vw,80px) 0 clamp(40px,6vw,70px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.brand img{width:64px;height:64px;border-radius:16px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.brand span{font-weight:600;letter-spacing:.06em;color:var(--gold);font-size:14px}
+.hero h1{font-size:clamp(36px,5.2vw,56px);line-height:1.03;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.hero p{margin:0 0 26px;color:#D7E0E8;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:800;text-decoration:none;font-size:16px}
+.btn.main{background:var(--gold);color:var(--navy);box-shadow:0 8px 24px rgba(217,178,111,.35)}
+.btn.main:hover{background:#e6c385}
+.btn.ghost{border:2px solid rgba(243,231,207,.5);color:var(--sand)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.small{font-size:13px;color:#AFC0CF;margin-top:14px}
+.tv{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.tvbox{order:2}.hero{padding-top:72px}}
+.lang{position:absolute;top:18px;right:max(5vw,18px);display:flex;gap:4px;background:rgba(0,0,0,.25);border-radius:999px;padding:4px}
+.lang a{display:inline-block;min-width:44px;min-height:36px;line-height:36px;text-align:center;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;color:var(--sand)}
+.lang a[aria-current]{background:var(--gold);color:var(--navy)}
+.hero{position:relative}
+</style>
+<header class="hero">
+  <nav class="lang" aria-label="Language / Idioma"><a href="./" lang="es">ES</a><a href="en.html" aria-current="true" lang="en">EN</a></nav>
+  <div class="wrap">
+    <div>
+      <div class="brand"><img src="data:image/jpeg;base64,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" alt="Arica Mapa Satelital icon"><span>FREE APP · ANDROID TV AND PHONE</span></div>
+      <h1>Arica from space, on your TV</h1>
+      <p>Explore the Morro, the beaches, the museums and the Azapa Valley with full-screen satellite imagery. Works with your TV remote.</p>
+      <div class="btns">
+        <a class="btn main" href="https://github.com/aricamapaofficialchannel/Arica-Mapa-Satelital-Chile/releases/latest/download/arica-mapa.apk">⬇ Download APK</a>
+        <a class="btn ghost" href="#instalar">How to install</a>
+      </div>
+      <div class="small">Free · no ads · no sign-up · internet required</div>
+    </div>
+    <div class="tvbox">
+      <svg class="tv" viewBox="0 0 640 420" role="img" aria-label="Illustration of a TV showing the app with the coastline map and the places menu">
+        <defs>
+          <linearGradient id="sea" x1="0" x2="1"><stop offset="0" stop-color="#0d3a5c"/><stop offset="1" stop-color="#1f6b8c"/></linearGradient>
+          <linearGradient id="land" x1="0" x2="1"><stop offset="0" stop-color="#c9a571"/><stop offset="1" stop-color="#a77b4f"/></linearGradient>
+          <clipPath id="scr"><rect x="34" y="28" width="572" height="322" rx="6"/></clipPath>
+        </defs>
+        <rect x="20" y="14" width="600" height="350" rx="18" fill="#0a0f16"/>
+        <g clip-path="url(#scr)">
+          <rect x="34" y="28" width="572" height="322" fill="url(#sea)"/>
+          <path d="M330 28 C318 80 342 110 318 150 C300 182 330 214 312 250 C298 280 318 320 306 350 L606 350 L606 28 Z" fill="url(#land)"/>
+          <path d="M318 150 C300 182 330 214 312 250" stroke="#f3e7cf" stroke-opacity=".5" stroke-width="3" fill="none"/>
+          <path d="M440 28 C430 120 470 200 452 350" stroke="#e8d6b4" stroke-opacity=".35" stroke-width="2" fill="none"/>
+          <path d="M520 60 C560 140 500 220 560 330" stroke="#7fa36a" stroke-opacity=".6" stroke-width="6" fill="none"/>
+          <circle cx="322" cy="196" r="9" fill="#D9B26F" stroke="#fff" stroke-width="3"/>
+          <circle cx="340" cy="120" r="6" fill="#D9B26F" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="318" cy="262" r="6" fill="#D9B26F" stroke="#fff" stroke-width="2.5"/>
+          <circle cx="530" cy="230" r="6" fill="#D9B26F" stroke="#fff" stroke-width="2.5"/>
+          <rect x="48" y="42" width="170" height="294" rx="12" fill="#0B2238" fill-opacity=".92" stroke="#D9B26F" stroke-opacity=".4"/>
+          <text x="66" y="80" fill="#F3E7CF" font-family="Montserrat,sans-serif" font-weight="800" font-size="24" letter-spacing="3">ARICA</text>
+          <text x="66" y="98" fill="#D9B26F" font-family="Montserrat,sans-serif" font-size="9" letter-spacing="1">MAPA SATELITAL · CHILE</text>
+          <g font-family="Montserrat,sans-serif" font-size="11" fill="#F6F1E7">
+            <rect x="58" y="116" width="150" height="30" rx="8" fill="#D9B26F" fill-opacity=".18" stroke="#D9B26F"/>
+            <circle cx="72" cy="131" r="5" fill="#fff"/><text x="84" y="135" font-weight="600">Morro de Arica</text>
+            <circle cx="72" cy="164" r="5" fill="#D9B26F"/><text x="84" y="168">Catedral San Marcos</text>
+            <circle cx="72" cy="194" r="5" fill="#D9B26F"/><text x="84" y="198">Playa Chinchorro</text>
+            <circle cx="72" cy="224" r="5" fill="#D9B26F"/><text x="84" y="228">Cuevas de Anzota</text>
+            <circle cx="72" cy="254" r="5" fill="#D9B26F"/><text x="84" y="258">Valle de Azapa</text>
+            <circle cx="72" cy="284" r="5" fill="#D9B26F"/><text x="84" y="288">Humedal del Lluta</text>
+          </g>
+          <rect x="392" y="262" width="200" height="72" rx="10" fill="#0B2238" fill-opacity=".92" stroke="#D9B26F" stroke-opacity=".4"/>
+          <text x="406" y="284" fill="#D9B26F" font-family="Montserrat,sans-serif" font-size="9" font-weight="600" letter-spacing="1">CITY</text>
+          <text x="406" y="304" fill="#F3E7CF" font-family="Montserrat,sans-serif" font-size="15" font-weight="800">Morro de Arica</text>
+          <text x="406" y="322" fill="#c9d4de" font-family="Montserrat,sans-serif" font-size="10">Lookout and history museum</text>
+        </g>
+        <rect x="270" y="364" width="100" height="14" rx="4" fill="#0a0f16"/>
+        <rect x="220" y="378" width="200" height="10" rx="5" fill="#0a0f16"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<style>
+.band{padding:clamp(40px,6vw,72px) 0}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px;margin-top:8px}
+.feat div{background:#fff;border:1px solid #eadfca;border-radius:16px;padding:18px 20px}
+.feat b{display:block;font-size:17px;margin-bottom:4px}
+.feat p{margin:0;color:var(--mute);font-size:15px}
+.places{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.places li{background:var(--sand);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>What the app includes</h2>
+    <div class="feat">
+      <div><b>Satellite map</b><p>Satellite imagery of Arica and its surroundings, full screen.</p></div>
+      <div><b>12 featured places</b><p>Pick one from the menu and the map flies there, with a short info card.</p></div>
+      <div><b>Made for the remote</b><p>Everything works with the arrows, OK and Back. It also works with touch on phones.</p></div>
+      <div><b>Street names</b><p>Turn on street and place names over the satellite view whenever you need them.</p></div>
+    </div>
+    <ul class="places">
+      <li>Morro de Arica</li><li>Catedral San Marcos</li><li>Museo Colón 10</li><li>Estadio Carlos Dittborn</li>
+      <li>Playa Chinchorro</li><li>Playa El Laucho</li><li>Playa La Lisera</li><li>Isla del Alacrán</li>
+      <li>Cuevas de Anzota</li><li>Humedal del Río Lluta</li><li>Valle de Azapa</li><li>Aeropuerto Chacalluta</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.alt{background:var(--sand)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:#fff;border-radius:18px;padding:22px 24px;border:1px solid #e4d5b8}
+.card h3{margin:0 0 10px;font-size:19px}
+.card ol{margin:0;padding-left:1.3em}
+.card li{margin:6px 0}
+code.link{display:block;background:var(--navy);color:var(--sand);border-radius:10px;padding:10px 12px;font-size:13px;overflow-wrap:anywhere;margin:6px 0}
+.copy{margin-top:4px;min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--navy);background:transparent;font:inherit;font-weight:700;cursor:pointer}
+.copy:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+table{width:100%;border-collapse:collapse;margin-top:22px;background:#fff;border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid #eee4d2}
+th{background:var(--navy);color:var(--sand);font-size:14px}
+td:first-child{font-weight:800;white-space:nowrap}
+</style>
+<section class="band alt" id="instalar">
+  <div class="wrap">
+    <h2>How to install</h2>
+    <div class="two">
+      <div class="card">
+        <h3>📺 On Android TV / Google TV</h3>
+        <ol>
+          <li>Install the <b>Downloader</b> app from your TV's Play Store.</li>
+          <li>Open it and type this link:
+            <code class="link" id="apk">https://github.com/aricamapaofficialchannel/Arica-Mapa-Satelital-Chile/releases/latest/download/arica-mapa.apk</code>
+            <button class="copy" type="button" data-copy="apk">Copy link</button>
+          </li>
+          <li>If asked, allow Downloader to <b>install unknown apps</b>.</li>
+          <li>Tap <b>Install</b>, then <b>Open</b>.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>📱 On an Android phone</h3>
+        <ol>
+          <li>Tap the <a href="https://github.com/aricamapaofficialchannel/Arica-Mapa-Satelital-Chile/releases/latest/download/arica-mapa.apk"><b>Download APK</b></a> button on your phone.</li>
+          <li>Open the downloaded <b>arica-mapa.apk</b> file.</li>
+          <li>If asked, allow your browser to <b>install unknown apps</b>.</li>
+          <li>Tap <b>Install</b>.</li>
+        </ol>
+        <p style="margin:12px 0 0;color:var(--mute);font-size:14px">The link always downloads the newest version. To update, install it over the old one.</p>
+      </div>
+    </div>
+    <table>
+      <thead><tr><th>Remote button</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>▲ ▼</td><td>Choose a place in the menu</td></tr>
+        <tr><td>OK</td><td>Go to the place (in map mode: zoom in)</td></tr>
+        <tr><td>▶</td><td>Switch to moving the map with the arrows</td></tr>
+        <tr><td>Back</td><td>Return to the menu / close the app</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+.priv{max-width:760px}
+.priv h3{font-size:18px;margin:22px 0 6px}
+.priv p,.priv li{color:#2b3d50}
+.upd{font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="privacidad">
+  <div class="wrap priv">
+    <h2>Privacy policy</h2>
+    <p class="upd">Last updated: December 14, 2026. Applies to the <b>Arica Mapa Satelital</b> app (package <code>cl.aricamapa.app</code>).</p>
+    <h3>What data the app collects</h3>
+    <p><b>None.</b> The app requires no account or sign-up, does not use your location (GPS), has no ads or usage analytics, and does not store or send any personal data.</p>
+    <h3>Internet connection</h3>
+    <p>To show the map, the app downloads from the internet:</p>
+    <ul>
+      <li>satellite imagery and street names, from <b>Esri (ArcGIS)</b> servers;</li>
+      <li>the <b>Leaflet</b> map library, from <b>cdnjs (Cloudflare)</b>;</li>
+      <li>the font, from <b>Google Fonts</b>.</li>
+    </ul>
+    <p>As with any website or app that connects to the internet, those services receive basic technical connection data (for example, your IP address) in order to deliver the content. The app sends them nothing else. Each service has its own privacy policy.</p>
+    <h3>Permissions</h3>
+    <p>The app only uses the <b>internet access</b> permission.</p>
+    <h3>Children</h3>
+    <p>The app is suitable for all ages and collects no data from anyone, including minors.</p>
+    <h3>Changes</h3>
+    <p>If this policy changes, the new version will be posted here with a new update date.</p>
+    <h3>Contact</h3>
+    <p>For questions or problems, open an issue in the <a href="https://github.com/aricamapaofficialchannel/Arica-Mapa-Satelital-Chile/issues">project's GitHub Issues</a>.</p>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy);color:#AFC0CF;padding:28px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{color:var(--sand)}
+</style>
+<footer>
+  <div class="wrap">
+    <span>Arica Mapa Satelital · independent developer · Chile</span>
+    <span>Satellite imagery: Esri, Maxar, Earthstar Geographics and the GIS User Community · Maps with Leaflet</span>
+    <span><a href="https://github.com/aricamapaofficialchannel/Arica-Mapa-Satelital-Chile">Code on GitHub</a> · <a href="#privacidad">Privacy</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  document.querySelectorAll(".copy").forEach(b => b.addEventListener("click", async () => {
+    const t = document.getElementById(b.dataset.copy).textContent.trim();
+    try { await navigator.clipboard.writeText(t); b.textContent = "Copied!"; }
+    catch (e) { b.textContent = "Select the link and copy it"; }
+    setTimeout(() => { b.textContent = "Copy link"; }, 2500);
+  }));
+}
+</script>
+</body>
+</html>
